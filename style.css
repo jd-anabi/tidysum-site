@@ -1,0 +1,151 @@
+/* Tidy Sum's pages: the system font, the app's colours, light and dark. No web fonts, no images from elsewhere. */
+
+:root {
+  color-scheme: light dark;
+  --background: #f5f7fa;
+  --surface: #ffffff;
+  --text: #1b2130;
+  --secondary: #4a5468;
+  --link: #4c63d2;
+  --rule: #d9dee8;
+  --necessities: #4c63d2;
+  --savings: #13866f;
+  --variable: #b3477f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111318;
+    --surface: #1b1e26;
+    --text: #e8ebf2;
+    --secondary: #a9b0c0;
+    --link: #8496ff;
+    --rule: #2e3340;
+    --necessities: #8496ff;
+    --savings: #3cc3a3;
+    --variable: #e384bb;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border-radius: 6px;
+}
+.skip:focus { top: 1rem; }
+
+/* The header on every page: the icon and the name, which goes home. */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.site-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+.site-header img { width: 3rem; height: 3rem; }
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 2.25rem 0 0.5rem;
+}
+p, ul, ol { margin: 0 0 1rem; }
+li { margin-bottom: 0.4rem; }
+
+.updated, .lead { color: var(--secondary); }
+.lead { font-size: 1.1875rem; }
+
+/* The app's own words for a button, a section or a tab. */
+.ui { font-weight: 600; }
+
+/* The home page. */
+.hero { text-align: center; padding: 1rem 0 1.5rem; }
+.hero img { width: 8rem; height: 8rem; }
+.hero h1 { font-size: 2.5rem; margin-top: 1rem; }
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+}
+.features li {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--necessities);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.75rem;
+}
+.features li:nth-child(3n + 2) { border-left-color: var(--savings); }
+.features li:nth-child(3n) { border-left-color: var(--variable); }
+.features strong { display: block; }
+
+.store {
+  text-align: center;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+/* The footer on every page. */
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--secondary);
+  font-size: 0.9375rem;
+}
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
